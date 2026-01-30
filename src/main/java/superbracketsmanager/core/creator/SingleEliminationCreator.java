@@ -20,7 +20,7 @@ public class SingleEliminationCreator extends StageCreator {
         Group group = new Group();
         group.setStageId(stage.getId());
         group.setNumber(1);
-        int groupId = storage.insert("group", group);
+        String groupId = storage.insert("group", group);
 
         // Calculate Rounds
         int totalRounds = (int) (Math.log(powerOfTwo) / Math.log(2));
@@ -36,7 +36,7 @@ public class SingleEliminationCreator extends StageCreator {
             round.setStageId(stage.getId());
             round.setGroupId(groupId);
             round.setNumber(r + 1);
-            int roundId = storage.insert("round", round);
+            String roundId = storage.insert("round", round);
 
             int matchCount = powerOfTwo / (int) Math.pow(2, r + 1);
             for (int m = 0; m < matchCount; m++) {
@@ -52,10 +52,10 @@ public class SingleEliminationCreator extends StageCreator {
                     int seed2 = seeds.get(m * 2 + 1);
 
                     p1.setPosition(seed1);
-                    p1.setId(seed1); // Default behavior: ID = Seed
+                    p1.setId(String.valueOf(seed1)); // Default behavior: ID = Seed
 
                     p2.setPosition(seed2);
-                    p2.setId(seed2); // Default behavior: ID = Seed
+                    p2.setId(String.valueOf(seed2)); // Default behavior: ID = Seed
                 } else {
                     // Propagate from previous matches (TBD)
                 }

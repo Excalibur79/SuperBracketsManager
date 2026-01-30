@@ -21,19 +21,19 @@ public class DoubleEliminationCreator extends StageCreator {
         Group wb = new Group();
         wb.setStageId(stage.getId());
         wb.setNumber(1); // Convention: 1 = WB
-        int wbId = storage.insert("group", wb);
+        String wbId = storage.insert("group", wb);
 
         // Group 2: Loser Bracket
         Group lb = new Group();
         lb.setStageId(stage.getId());
         lb.setNumber(2); // Convention: 2 = LB
-        int lbId = storage.insert("group", lb);
+        String lbId = storage.insert("group", lb);
 
         // Group 3: Grand Final
         Group finalGroup = new Group();
         finalGroup.setStageId(stage.getId());
         finalGroup.setNumber(3);
-        int finalGroupId = storage.insert("group", finalGroup);
+        String finalGroupId = storage.insert("group", finalGroup);
 
         // --- Winner Bracket Creation ---
         List<Integer> seeds = getSeeds(powerOfTwo);
@@ -43,7 +43,7 @@ public class DoubleEliminationCreator extends StageCreator {
             round.setStageId(stage.getId());
             round.setGroupId(wbId);
             round.setNumber(r + 1);
-            int roundId = storage.insert("round", round);
+            String roundId = storage.insert("round", round);
 
             int matchCount = powerOfTwo / (int) Math.pow(2, r + 1);
             for (int m = 0; m < matchCount; m++) {
@@ -54,9 +54,9 @@ public class DoubleEliminationCreator extends StageCreator {
                     int seed1 = seeds.get(m * 2);
                     int seed2 = seeds.get(m * 2 + 1);
                     p1.setPosition(seed1);
-                    p1.setId(seed1); // Default ID = Seed
+                    p1.setId(String.valueOf(seed1)); // Default ID = Seed
                     p2.setPosition(seed2);
-                    p2.setId(seed2);
+                    p2.setId(String.valueOf(seed2));
                 }
 
                 createMatch(stage.getId(), wbId, roundId, m + 1, p1, p2);
@@ -77,7 +77,7 @@ public class DoubleEliminationCreator extends StageCreator {
             round.setStageId(stage.getId());
             round.setGroupId(lbId);
             round.setNumber(r + 1);
-            int roundId = storage.insert("round", round);
+            String roundId = storage.insert("round", round);
 
             for (int m = 0; m < lbMatchCount; m++) {
                 createMatch(stage.getId(), lbId, roundId, m + 1, new MatchParticipant(), new MatchParticipant());
@@ -94,7 +94,7 @@ public class DoubleEliminationCreator extends StageCreator {
         finalRound.setStageId(stage.getId());
         finalRound.setGroupId(finalGroupId);
         finalRound.setNumber(1);
-        int finalRoundId = storage.insert("round", finalRound);
+        String finalRoundId = storage.insert("round", finalRound);
 
         // Usually 1 potential match, optional reset match
         createMatch(stage.getId(), finalGroupId, finalRoundId, 1, new MatchParticipant(), new MatchParticipant());

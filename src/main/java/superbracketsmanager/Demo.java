@@ -19,7 +19,7 @@ public class Demo {
 
         System.out.println("Creating Single Elimination Stage (Size 8)...");
         Stage stage = new Stage();
-        stage.setId(1);
+        stage.setId("stage-1");
         stage.setName("My Tournament");
         stage.setType(Type.SINGLE_ELIMINATION);
         Map<String, Object> settings = new HashMap<>();

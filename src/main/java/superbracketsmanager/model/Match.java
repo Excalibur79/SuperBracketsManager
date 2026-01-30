@@ -1,10 +1,10 @@
 package superbracketsmanager.model;
 
 public class Match {
-    private int id;
-    private int stageId;
-    private int groupId;
-    private int roundId;
+    private String id;
+    private String stageId;
+    private String groupId;
+    private String roundId;
     private int number;
     private Status status;
     private MatchParticipant opponent1;
@@ -14,7 +14,8 @@ public class Match {
     public Match() {
     }
 
-    public Match(int id, int stageId, int groupId, int roundId, int number, Status status, MatchParticipant opponent1,
+    public Match(String id, String stageId, String groupId, String roundId, int number, Status status,
+            MatchParticipant opponent1,
             MatchParticipant opponent2) {
         this.id = id;
         this.stageId = stageId;
@@ -26,35 +27,35 @@ public class Match {
         this.opponent2 = opponent2;
     }
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(String id) {
         this.id = id;
     }
 
-    public int getStageId() {
+    public String getStageId() {
         return stageId;
     }
 
-    public void setStageId(int stageId) {
+    public void setStageId(String stageId) {
         this.stageId = stageId;
     }
 
-    public int getGroupId() {
+    public String getGroupId() {
         return groupId;
     }
 
-    public void setGroupId(int groupId) {
+    public void setGroupId(String groupId) {
         this.groupId = groupId;
     }
 
-    public int getRoundId() {
+    public String getRoundId() {
         return roundId;
     }
 
-    public void setRoundId(int roundId) {
+    public void setRoundId(String roundId) {
         this.roundId = roundId;
     }
 

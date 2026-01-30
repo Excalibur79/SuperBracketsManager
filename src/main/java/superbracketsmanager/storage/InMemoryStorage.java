@@ -3,20 +3,18 @@ package superbracketsmanager.storage;
 import java.lang.reflect.Field;
 import java.util.*;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicInteger;
+
 import java.util.stream.Collectors;
 
 public class InMemoryStorage implements Storage {
 
-    private final Map<String, Map<Integer, Object>> data = new ConcurrentHashMap<>();
-    private final Map<String, AtomicInteger> idCounters = new ConcurrentHashMap<>();
+    private final Map<String, Map<String, Object>> data = new ConcurrentHashMap<>();
 
     @Override
-    public <T> int insert(String table, T object) {
+    public <T> String insert(String table, T object) {
         data.putIfAbsent(table, new ConcurrentHashMap<>());
-        idCounters.putIfAbsent(table, new AtomicInteger(0));
 
-        int id = idCounters.get(table).incrementAndGet();
+        String id = UUID.randomUUID().toString();
 
         try {
             Field idField = object.getClass().getDeclaredField("id");
@@ -51,7 +49,7 @@ public class InMemoryStorage implements Storage {
     }
 
     @Override
-    public <T> boolean update(String table, int id, Map<String, Object> updates) {
+    public <T> boolean update(String table, String id, Map<String, Object> updates) {
         if (!data.containsKey(table) || !data.get(table).containsKey(id))
             return false;
 
@@ -75,7 +73,7 @@ public class InMemoryStorage implements Storage {
         if (!data.containsKey(table))
             return false;
 
-        List<Integer> idsToDelete = data.get(table).entrySet().stream()
+        List<String> idsToDelete = data.get(table).entrySet().stream()
                 .filter(entry -> matches(entry.getValue(), filter))
                 .map(Map.Entry::getKey)
                 .collect(Collectors.toList());

@@ -1,32 +1,32 @@
 package superbracketsmanager.model;
 
 public class Group {
-    private int id;
-    private int stageId;
+    private String id;
+    private String stageId;
     private int number;
 
     public Group() {
     }
 
-    public Group(int id, int stageId, int number) {
+    public Group(String id, String stageId, int number) {
         this.id = id;
         this.stageId = stageId;
         this.number = number;
     }
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(String id) {
         this.id = id;
     }
 
-    public int getStageId() {
+    public String getStageId() {
         return stageId;
     }
 
-    public void setStageId(int stageId) {
+    public void setStageId(String stageId) {
         this.stageId = stageId;
     }
 

@@ -1,8 +1,8 @@
 package superbracketsmanager.model;
 
 public class MatchGame {
-    private int id;
-    private int matchId;
+    private String id;
+    private String matchId;
     private int number;
     private MatchParticipant opponent1;
     private MatchParticipant opponent2;
@@ -11,7 +11,7 @@ public class MatchGame {
     public MatchGame() {
     }
 
-    public MatchGame(int id, int matchId, int number, MatchParticipant opponent1, MatchParticipant opponent2,
+    public MatchGame(String id, String matchId, int number, MatchParticipant opponent1, MatchParticipant opponent2,
             Status status) {
         this.id = id;
         this.matchId = matchId;
@@ -21,19 +21,19 @@ public class MatchGame {
         this.status = status;
     }
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(String id) {
         this.id = id;
     }
 
-    public int getMatchId() {
+    public String getMatchId() {
         return matchId;
     }
 
-    public void setMatchId(int matchId) {
+    public void setMatchId(String matchId) {
         this.matchId = matchId;
     }
 

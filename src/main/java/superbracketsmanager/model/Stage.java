@@ -3,8 +3,8 @@ package superbracketsmanager.model;
 import java.util.Map;
 
 public class Stage {
-    private int id;
-    private int tournamentId;
+    private String id;
+    private String tournamentId;
     private String name;
     private Type type;
     private Map<String, Object> settings;
@@ -13,7 +13,7 @@ public class Stage {
     public Stage() {
     }
 
-    public Stage(int id, int tournamentId, String name, Type type, Map<String, Object> settings, int number) {
+    public Stage(String id, String tournamentId, String name, Type type, Map<String, Object> settings, int number) {
         this.id = id;
         this.tournamentId = tournamentId;
         this.name = name;
@@ -22,19 +22,19 @@ public class Stage {
         this.number = number;
     }
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(String id) {
         this.id = id;
     }
 
-    public int getTournamentId() {
+    public String getTournamentId() {
         return tournamentId;
     }
 
-    public void setTournamentId(int tournamentId) {
+    public void setTournamentId(String tournamentId) {
         this.tournamentId = tournamentId;
     }
 

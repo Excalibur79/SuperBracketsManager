@@ -1,42 +1,42 @@
 package superbracketsmanager.model;
 
 public class Round {
-    private int id;
-    private int stageId;
-    private int groupId;
+    private String id;
+    private String stageId;
+    private String groupId;
     private int number;
 
     public Round() {
     }
 
-    public Round(int id, int stageId, int groupId, int number) {
+    public Round(String id, String stageId, String groupId, int number) {
         this.id = id;
         this.stageId = stageId;
         this.groupId = groupId;
         this.number = number;
     }
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(String id) {
         this.id = id;
     }
 
-    public int getStageId() {
+    public String getStageId() {
         return stageId;
     }
 
-    public void setStageId(int stageId) {
+    public void setStageId(String stageId) {
         this.stageId = stageId;
     }
 
-    public int getGroupId() {
+    public String getGroupId() {
         return groupId;
     }
 
-    public void setGroupId(int groupId) {
+    public void setGroupId(String groupId) {
         this.groupId = groupId;
     }
 

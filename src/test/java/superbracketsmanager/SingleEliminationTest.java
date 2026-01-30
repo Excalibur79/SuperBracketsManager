@@ -54,13 +54,18 @@ class SingleEliminationTest {
         manager.create(stage);
 
         // Fetch Semi-Finals (Round 1)
+        // Fetch Semi-Finals (Round 1)
         List<Match> matches = storage.select("match", Match.class);
 
-        // p1 (Pos 1) vs p4 (Pos 4) -> Match 1
-        // p2 (Pos 2) vs p3 (Pos 3) -> Match 2
+        // Find Round 1 ID
+        List<Round> rounds = storage.select("round", Round.class);
+        String round1Id = rounds.stream().filter(r -> r.getNumber() == 1).findFirst().orElseThrow().getId();
+        String round2Id = rounds.stream().filter(r -> r.getNumber() == 2).findFirst().orElseThrow().getId();
 
-        // Find Match 1
-        Match match1 = matches.stream().filter(m -> m.getNumber() == 1 && m.getRoundId() == 1).findFirst()
+        // Find Match 1 in Round 1
+        Match match1 = matches.stream()
+                .filter(m -> m.getNumber() == 1 && m.getRoundId().equals(round1Id))
+                .findFirst()
                 .orElseThrow();
 
         // Simulate Win for P1
@@ -71,12 +76,8 @@ class SingleEliminationTest {
         updater.update(match1);
 
         // Check Final (Match in Round 2)
-        // We need to find Round 2 ID first or just check the only match in Round 2
         Match finalMatch = matches.stream()
-                .filter(m -> {
-                    List<Round> r = storage.select("round", Round.class, Map.of("id", m.getRoundId()));
-                    return r.get(0).getNumber() == 2;
-                })
+                .filter(m -> m.getRoundId().equals(round2Id))
                 .findFirst().orElseThrow();
 
         // Refresh final match from storage

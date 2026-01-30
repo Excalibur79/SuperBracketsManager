@@ -20,7 +20,7 @@ public class RoundRobinCreator extends StageCreator {
         Group group = new Group();
         group.setStageId(stage.getId());
         group.setNumber(1);
-        int groupId = storage.insert("group", group);
+        String groupId = storage.insert("group", group);
 
         // Berger Table algorithm
         List<Integer> participants = new ArrayList<>();
@@ -40,7 +40,7 @@ public class RoundRobinCreator extends StageCreator {
             round.setStageId(stage.getId());
             round.setGroupId(groupId);
             round.setNumber(r + 1);
-            int roundId = storage.insert("round", round);
+            String roundId = storage.insert("round", round);
 
             for (int m = 0; m < matchesPerRound; m++) {
                 Integer p1 = participants.get(m);
@@ -49,8 +49,8 @@ public class RoundRobinCreator extends StageCreator {
                 if (p1 == null || p2 == null)
                     continue; // Bye match (or create as needed)
 
-                MatchParticipant mp1 = new MatchParticipant(p1, p1); // ID and Seed/Position
-                MatchParticipant mp2 = new MatchParticipant(p2, p2);
+                MatchParticipant mp1 = new MatchParticipant(String.valueOf(p1), p1); // ID and Seed/Position
+                MatchParticipant mp2 = new MatchParticipant(String.valueOf(p2), p2);
 
                 createMatch(stage.getId(), groupId, roundId, m + 1, mp1, mp2);
             }

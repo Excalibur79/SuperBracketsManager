@@ -1,32 +1,32 @@
 package superbracketsmanager.model;
 
 public class Participant {
-    private int id;
-    private int tournamentId;
+    private String id;
+    private String tournamentId;
     private String name;
 
     public Participant() {
     }
 
-    public Participant(int id, int tournamentId, String name) {
+    public Participant(String id, String tournamentId, String name) {
         this.id = id;
         this.tournamentId = tournamentId;
         this.name = name;
     }
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(String id) {
         this.id = id;
     }
 
-    public int getTournamentId() {
+    public String getTournamentId() {
         return tournamentId;
     }
 
-    public void setTournamentId(int tournamentId) {
+    public void setTournamentId(String tournamentId) {
         this.tournamentId = tournamentId;
     }
 

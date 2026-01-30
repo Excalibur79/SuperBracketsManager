@@ -16,7 +16,7 @@ public abstract class StageCreator {
 
     public abstract void create(Stage stage);
 
-    protected void createMatch(int stageId, int groupId, int roundId, int number, MatchParticipant opponent1,
+    protected void createMatch(String stageId, String groupId, String roundId, int number, MatchParticipant opponent1,
             MatchParticipant opponent2) {
         Match match = new Match();
         match.setStageId(stageId);

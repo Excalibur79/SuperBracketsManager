@@ -1,7 +1,7 @@
 package superbracketsmanager.model;
 
 public class MatchParticipant {
-    private Integer id; // Can be null if TBD
+    private String id; // Can be null if TBD
     private Integer position;
     private Result result;
     private Integer score;
@@ -10,16 +10,16 @@ public class MatchParticipant {
     public MatchParticipant() {
     }
 
-    public MatchParticipant(Integer id, Integer position) {
+    public MatchParticipant(String id, Integer position) {
         this.id = id;
         this.position = position;
     }
 
-    public Integer getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(String id) {
         this.id = id;
     }
 
